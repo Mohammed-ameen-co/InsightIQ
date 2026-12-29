@@ -58,3 +58,43 @@ def load_faiss_store(
     )
 
     return vector_store
+
+
+def add_documents_to_faiss_store(
+    documents: list[Document],
+    embedding_model: Embeddings,
+    index_directory: str | Path = FAISS_INDEX_DIRECTORY
+) -> FAISS:
+
+    if not documents:
+        raise ValueError("No documents provided.")
+
+    index_path = Path(index_directory)
+    
+    index_file = index_path / "index.faiss"
+    metadata_file = index_path / "index.pkl"
+
+    # Check whether the existing index is complete
+    if index_file.exists() != metadata_file.exists():
+        raise FileNotFoundError("FAISS index is incomplete.")
+
+    if index_file.exists():
+        vector_store = load_faiss_store(embedding_model=embedding_model,index_directory=index_path)
+
+        # Add new documents to existing index
+        vector_store.add_documents(documents)
+
+    else:
+
+        vector_store = create_faiss_store(
+            documents=documents,
+            embedding_model=embedding_model
+        )
+
+    # Save updated index
+    save_faiss_store(
+        vector_store=vector_store,
+        index_directory=index_path
+    )
+
+    return vector_store

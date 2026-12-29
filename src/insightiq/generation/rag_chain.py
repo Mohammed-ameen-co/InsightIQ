@@ -48,22 +48,29 @@ def format_docs(documents:list[Document])->str:
         formatted_documents.append(formatted_document)
     return "\n\n--\n\n".join(formatted_documents)
 
-def create_rag_chain(k: int=4):
-    # Step 1: Intialized embadding model
-    embedding_model = create_embedding_model()
 
-    # Step 2: create retriever
-    retriever = create_retriever(embedding_model=embedding_model,k=k)
+def create_rag_chain(
+    k: int = 4,
+    embedding_model=None,
+    llm=None,
+    source_filter: dict | None = None
+):
+    if embedding_model is None:
+        embedding_model = create_embedding_model()
 
-    #step 3: Intialize Gemini
-    llm = create_llm()
+    retriever = create_retriever(
+        embedding_model=embedding_model,
+        k=k,
+        source_filter=source_filter
+    )
 
-    # step 4: Connect all components
+    if llm is None:
+        llm = create_llm()
 
-    rag_chain =(
+    rag_chain = (
         {
-            "context":retriever|RunnableLambda(format_docs),
-            "question":RunnablePassthrough()
+            "context": retriever | RunnableLambda(format_docs),
+            "question": RunnablePassthrough()
         }
         | RAG_PROMPT
         | llm
@@ -71,4 +78,3 @@ def create_rag_chain(k: int=4):
     )
 
     return rag_chain
-

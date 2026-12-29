@@ -10,3 +10,4 @@ pypdf
 pandas
 openpyxl
 fastapi[standard]
+python-multipart
