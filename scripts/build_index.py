@@ -1,4 +1,3 @@
-
 import argparse
 from pathlib import Path
 
@@ -25,12 +24,12 @@ def build_index(file_path: str | Path,max_rows_per_chunk: int = 10) -> None:
     print(f"Generated chunks: {len(chunks)}")
 
     # Step 3: Create embedding model
-    embadding_model = create_embedding_model()
+    embedding_model = create_embedding_model()
 
     print("Embedding model initialized.")
 
     # Step 4: Create FAISS vector store
-    vector_store = create_faiss_store(documents=chunks,embedding_model=embadding_model)
+    vector_store = create_faiss_store(documents=chunks,embedding_model=embedding_model)
 
     print("FAISS index created successfully.")
 
@@ -63,6 +62,6 @@ def main():
         max_rows_per_chunk=args.max_rows_per_chunk
     )
 
-    if __name__ == "__main__":
-        main()
-        
+if __name__ == "__main__":
+    main()
+    
