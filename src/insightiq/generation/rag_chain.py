@@ -1,6 +1,6 @@
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
+from langchain_core.runnables import RunnablePassthrough,RunnableLambda
 
 from insightiq.embeddings.embedding_model import create_embedding_model
 from insightiq.retrieval.retriever import create_retriever
@@ -62,8 +62,8 @@ def create_rag_chain(k: int=4):
 
     rag_chain =(
         {
-            "context":retriever|format_docs,
-            "question":RunnablePassthrough
+            "context":retriever|RunnableLambda(format_docs),
+            "question":RunnablePassthrough()
         }
         | RAG_PROMPT
         | llm
