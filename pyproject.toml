@@ -1,0 +1,33 @@
+[project]
+name = "insightiq-v2"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Mohammed-ameen-co", email = "aameenrangrej4@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "jsonpointer>=3.13",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-google-genai>=4.6.1",
+    "langchain-huggingface>=1.3.0",
+    "langchain-text-splitters>=1.2.0",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pypdf>=7.4.2",
+    "python-dotenv>=1.2.5",
+    "sentence-transformers>=6.3.0",
+]
+
+[project.scripts]
+insightiq-v2 = "insightiq.app.main:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "insightiq"
